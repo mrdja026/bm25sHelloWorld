@@ -1,0 +1,27 @@
+[workspace]
+authors = ["mrdjan <mrdjan.stajic@gmail.com>"]
+channels = ["conda-forge"]
+name = "bm25s_test"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+start = "python main.py"
+
+[feature.dev.tasks]
+lint = "ruff check . --exclude .pixi && ruff format --check . --exclude .pixi"
+test = "pytest tests/ -v"
+
+[dependencies]
+python = "3.11.*"
+nltk = ">=3.9.3,<4"
+pdfplumber = ">=0.11.9,<0.12"
+openai = ">=2.24.0,<3"
+bm25s = ">=0.3.0,<0.4"
+
+[feature.dev.dependencies]
+ruff = "*"
+pytest = "*"
+
+[environments]
+dev = ["dev"]

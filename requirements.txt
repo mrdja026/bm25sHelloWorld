@@ -1,0 +1,4 @@
+bm25s>=0.3.0
+pdfplumber>=0.11.0
+nltk>=3.9.0
+openai>=2.0.0
